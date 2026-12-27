@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Online Geometry Construction Board: Compass, Ruler &amp; Protractor | Symbiotic Learning</title>
+<meta name="description" content="Free online geometry board with a real-looking compass, ruler and protractor. Draw arcs, construct angles like 60°, 90°, 120° and bisectors, and teach constructions live.">
+<link rel="canonical" href="https://results.symbioticlearning.com/geometry">
+<meta name="theme-color" content="#0B1C55">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Geometry Board: Compass, Ruler & Protractor · Symbiotic Learning">
+<meta property="og:description" content="Construct angles and draw arcs with a real-looking compass, ruler and protractor, right in the browser.">
+<meta property="og:url" content="https://results.symbioticlearning.com/geometry">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:Inter,system-ui,sans-serif;background:#EEF0F8;color:#0F172A;-webkit-tap-highlight-color:transparent}
+.app{display:grid;grid-template-rows:54px 1fr;grid-template-columns:84px 1fr;height:100%;height:100dvh}
+header{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:0 12px;background:#0B1C55;color:#fff}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;min-width:0}
+.sl{display:flex;border-radius:8px;overflow:hidden;font:700 17px Poppins;flex:none}.sl b{padding:4px 7px;background:#1E2A78}.sl i{font-style:normal;padding:4px 7px;background:#7C3AED}
+.logo span{font:600 15px Poppins;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo small{display:block;font:500 11px Inter;color:#A5B4FC}
+.hd-r{margin-left:auto;display:flex;gap:6px}
+.hb{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:10px;height:38px;min-width:38px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 13px Inter;cursor:pointer}
+.hb:hover{background:rgba(255,255,255,.2)}.hb:disabled{opacity:.35;cursor:default}
+.hb.warn{background:#DC2626}
+.hb svg{width:18px;height:18px}
+nav{background:#fff;border-right:1px solid #E2E8F0;overflow-y:auto;padding:8px 6px;display:flex;flex-direction:column;gap:4px}
+.grp{font:700 10px Inter;color:#94A3B8;text-transform:uppercase;letter-spacing:.06em;text-align:center;margin:8px 0 2px}
+.tb{border:1.5px solid transparent;background:none;border-radius:12px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11px Inter;color:#334155;cursor:pointer;width:100%}
+.tb svg{width:24px;height:24px}
+.tb:hover{background:#F1F5F9}
+.tb.on{background:#EDE9FE;border-color:#7C3AED;color:#5B21B6}
+.tb.inst.on{background:#FEF3C7;border-color:#D97706;color:#92400E}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:2px 8px}
+.sw button{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #CBD5E1;cursor:pointer}
+.sw button.on{box-shadow:0 0 0 2.5px #7C3AED}
+.wd{display:flex;flex-direction:column;gap:4px;padding:0 6px}
+.wd button{height:24px;border:1.5px solid #E2E8F0;border-radius:8px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.wd button i{display:block;width:60%;background:#0F172A;border-radius:4px}
+.wd button.on{border-color:#7C3AED}
+main{position:relative;overflow:hidden;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.tip{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(11,28,85,.9);color:#fff;font:500 13px Inter;padding:8px 14px;border-radius:999px;max-width:calc(100% - 24px);text-align:center;pointer-events:none}
+.txt{position:absolute;font:600 18px Inter;border:1.5px dashed #7C3AED;background:rgba(255,255,255,.9);padding:2px 6px;border-radius:6px;outline:0;min-width:80px}
+@media (max-width:760px){
+  .app{grid-template-rows:50px 1fr 70px;grid-template-columns:1fr}
+  header{grid-column:1}
+  .logo span{font-size:13px}.logo small{display:none}
+  .hb span{display:none}
+  nav{grid-row:3;flex-direction:row;border-right:0;border-top:1px solid #E2E8F0;overflow-x:auto;overflow-y:hidden;padding:6px;gap:4px;align-items:center}
+  .tb{width:auto;min-width:58px;padding:5px 4px}
+  .grp{display:none}
+  .sw{display:flex;padding:0 4px}.sw button{width:26px;height:26px;flex:none}
+  .wd{flex-direction:row;padding:0 4px}.wd button{width:30px}
+  .tip{font-size:12px;bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <a class="logo" href="https://classes.symbioticlearning.com/" title="Symbiotic Learning"><div class="sl"><b>S</b><i>L</i></div><span>Geometry Board<small>Compass · Ruler · Protractor</small></span></a>
+  <div class="hd-r">
+    <button class="hb" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="hb" id="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button class="hb" id="clear" title="Clear the board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg><span>Clear</span></button>
+    <button class="hb" id="full" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</header>
+<nav aria-label="Tools">
+  <div class="grp">Draw</div>
+  <button class="tb" data-mode="pencil" title="Pencil: draw freely, or along the ruler's edge for a straight line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg>Pencil</button>
+  <button class="tb" data-mode="point" title="Mark a point (A, B, C…). Snaps to intersections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 8l8 8M16 8l-8 8"/></svg>Point</button>
+  <button class="tb" data-mode="text" title="Write a label such as 60°"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button>
+  <button class="tb" data-mode="erase" title="Eraser: tap a line, arc or point to remove it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M16 4l5 5-10 10H6l-3-3z"/><path d="M11 9l5 5M6 19h14"/></svg>Eraser</button>
+  <button class="tb" data-mode="move" title="Hand: move the instruments from anywhere on them"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 10V3.5a1.5 1.5 0 0 1 3 0V10M14 10V5a1.5 1.5 0 0 1 3 0v7M17 9.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4 14a1.5 1.5 0 0 1 2.5-1.6L8 14"/></svg>Hand</button>
+  <div class="grp">Instruments</div>
+  <button class="tb inst" data-inst="comp" title="Show or hide the compass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4" r="1.6"/><path d="M12 6 6 20M12 6l6 14M8.5 14h7"/></svg>Compass</button>
+  <button class="tb inst" data-inst="ruler" title="Show or hide the ruler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>Ruler</button>
+  <button class="tb inst" data-inst="prot" title="Show or hide the protractor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 18a10 10 0 0 1 20 0z"/><path d="M12 18l5-6M7 18a5 5 0 0 1 10 0"/></svg>Protractor</button>
+  <div class="grp">Colour</div>
+  <div class="sw" id="sw"></div>
+  <div class="grp">Line</div>
+  <div class="wd" id="wd"><button data-w="1.6" title="Thin"><i style="height:2px"></i></button><button data-w="2.6" title="Normal"><i style="height:3px"></i></button><button data-w="4.5" title="Thick"><i style="height:5px"></i></button></div>
+  <div class="grp">Board</div>
+  <button class="tb" id="bg" title="Change the board: plain, graph paper or chalkboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18" stroke-width="1"/></svg><span id="bgl">Graph</span></button>
+</nav>
+<main id="main"><canvas id="cv"></canvas><div class="tip" id="tip"></div></main>
+</div>
+<script>
+(function(){
+'use strict';
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),main=document.getElementById('main'),tipEl=document.getElementById('tip');
+let W=0,H=0,DPR=1,S=40;                      // S = pixels per centimetre
+const TAU=Math.PI*2, D2R=Math.PI/180;
+const COLORS=['#111827','#2563EB','#DC2626','#16A34A','#7C3AED','#FFFFFF'];
+const BGS=[['graph','Graph'],['plain','Plain'],['chalk','Chalkboard']];
+let mode='pencil', color=COLORS[1], width=2.6, bgIdx=0;
+let objs=[], undoStack=[], redoStack=[], snaps=[], nextLabel=0;
+const ruler={x:0,y:0,a:0,show:true}, prot={x:0,y:0,a:0,show:true}, comp={px:0,py:0,r:0,ang:0,show:true};
+let drag=null, readout=null, snapMark=null, dirty=true;
+
+/* ---------- helpers ---------- */
+const hyp=Math.hypot;
+function local(px,py,ox,oy,a){const dx=px-ox,dy=py-oy,c=Math.cos(a),s=Math.sin(a);return{x:dx*c+dy*s,y:-dx*s+dy*c};}
+function world(lx,ly,ox,oy,a){const c=Math.cos(a),s=Math.sin(a);return{x:ox+lx*c-ly*s,y:oy+lx*s+ly*c};}
+function wrap(a){while(a>Math.PI)a-=TAU;while(a<-Math.PI)a+=TAU;return a;}
+function mod(a,m){return((a%m)+m)%m;}
+function segDist(px,py,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy;let t=l?((px-x1)*dx+(py-y1)*dy)/l:0;t=Math.max(0,Math.min(1,t));return hyp(px-(x1+t*dx),py-(y1+t*dy));}
+function onArc(o,ang){const sw=Math.abs(o.a1-o.a0);if(sw>=TAU-1e-6)return true;const s=Math.min(o.a0,o.a1),e=Math.max(o.a0,o.a1),tol=0.04;const a2=s-tol+mod(ang-(s-tol),TAU);return a2<=e+tol;}
+function lbl(n){let s='';n++;while(n>0){n--;s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26);}return s;}
+function cm(px){return (px/S).toFixed(1).replace(/\.0$/,'.0');}
+function req(){dirty=true;}
+let tipT=null;function setTip(t,stay){clearTimeout(tipT);tipEl.textContent=t;tipEl.style.display=t?'':'none';if(t&&!stay)tipT=setTimeout(()=>{tipEl.style.display='none';},7000);}
+
+/* ---------- history ---------- */
+function snapshot(){undoStack.push(JSON.stringify({o:objs,n:nextLabel}));if(undoStack.length>200)undoStack.shift();redoStack=[];ui();}
+function restore(s){const d=JSON.parse(s);objs=d.o;nextLabel=d.n;calcSnaps();req();ui();}
+function undo(){if(!undoStack.length)return;redoStack.push(JSON.stringify({o:objs,n:nextLabel}));restore(undoStack.pop());}
+function redo(){if(!redoStack.length)return;undoStack.push(JSON.stringify({o:objs,n:nextLabel}));restore(redoStack.pop());}
+
+/* ---------- snapping: points, line ends, arc centres and every intersection ---------- */
+function calcSnaps(){
+  const s=[];const lines=[],arcs=[];
+  for(const o of objs){
+    if(o.t==='pt')s.push({x:o.x,y:o.y,k:'pt'});
+    else if(o.t==='line'){s.push({x:o.x1,y:o.y1},{x:o.x2,y:o.y2});lines.push(o);}
+    else if(o.t==='arc'){arcs.push(o);}
+  }
+  for(let i=0;i<lines.length;i++)for(let j=i+1;j<lines.length;j++){const p=segSeg(lines[i],lines[j]);if(p)s.push(p);}
+  for(const a of arcs){
+    for(const l of lines)for(const p of segCirc(l,a))if(onArc(a,Math.atan2(p.y-a.cy,p.x-a.cx)))s.push(p);
+    for(const b of arcs){if(b===a)continue;for(const p of circCirc(a,b))if(onArc(a,Math.atan2(p.y-a.cy,p.x-a.cx))&&onArc(b,Math.atan2(p.y-b.cy,p.x-b.cx)))s.push(p);}
+  }
+  snaps=s;
+}
+function segSeg(a,b){const r={x:a.x2-a.x1,y:a.y2-a.y1},q={x:b.x2-b.x1,y:b.y2-b.y1},d=r.x*q.y-r.y*q.x;if(Math.abs(d)<1e-9)return null;const t=((b.x1-a.x1)*q.y-(b.y1-a.y1)*q.x)/d,u=((b.x1-a.x1)*r.y-(b.y1-a.y1)*r.x)/d;if(t<-0.01||t>1.01||u<-0.01||u>1.01)return null;return{x:a.x1+t*r.x,y:a.y1+t*r.y};}
+function segCirc(l,c){const dx=l.x2-l.x1,dy=l.y2-l.y1,fx=l.x1-c.cx,fy=l.y1-c.cy,A=dx*dx+dy*dy,B=2*(fx*dx+fy*dy),C=fx*fx+fy*fy-c.r*c.r,D=B*B-4*A*C;if(D<0||!A)return[];const sq=Math.sqrt(D),out=[];for(const t of[(-B-sq)/(2*A),(-B+sq)/(2*A)])if(t>=-0.01&&t<=1.01)out.push({x:l.x1+t*dx,y:l.y1+t*dy});return out;}
+function circCirc(a,b){const dx=b.cx-a.cx,dy=b.cy-a.cy,d=hyp(dx,dy);if(d<1e-6||d>a.r+b.r+0.5||d<Math.abs(a.r-b.r)-0.5)return[];const x=(a.r*a.r-b.r*b.r+d*d)/(2*d),h=Math.sqrt(Math.max(0,a.r*a.r-x*x)),mx=a.cx+x*dx/d,my=a.cy+x*dy/d;return[{x:mx+h*dy/d,y:my-h*dx/d},{x:mx-h*dy/d,y:my+h*dx/d}];}
+function snapAt(x,y,rad,skip){let best=null,bd=rad;for(const p of snaps){if(skip&&hyp(p.x-skip.x,p.y-skip.y)<1)continue;const d=hyp(p.x-x,p.y-y);if(d<bd){bd=d;best=p;}}return best;}
+function snapR(){return matchMedia('(pointer:coarse)').matches?22:14;}
+
+/* ---------- layout ---------- */
+function resize(){
+  const r=main.getBoundingClientRect();const first=!W;W=r.width;H=r.height;DPR=window.devicePixelRatio||1;
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(first){S=W<500?Math.max(20,Math.floor(W/17.6)):Math.max(24,Math.min(40,Math.floor(Math.min(W,H)/16)));placeAll();}
+  req();
+}
+function placeAll(){
+  ruler.x=Math.max(20,W*0.08);ruler.y=H*0.70;ruler.a=0;
+  prot.x=W*0.68;prot.y=H*0.52;prot.a=0;
+  comp.px=W*0.30;comp.py=H*0.44;comp.r=4*S;comp.ang=0;
+  if(W<760){prot.show=false;prot.x=W*0.5;prot.y=H*0.55;ruler.x=Math.max(6,0.5*S+2);comp.px=W*0.25;}
+}
+function bringIntoView(k){
+  if(k==='ruler'&&(ruler.x<0||ruler.x>W-40||ruler.y<0||ruler.y>H-20)){ruler.x=Math.max(20,W*0.08);ruler.y=H*0.70;}
+  if(k==='prot'&&(prot.x<0||prot.x>W||prot.y<0||prot.y>H)){prot.x=W*0.5;prot.y=H*0.55;}
+  if(k==='comp'&&(comp.px<0||comp.px>W||comp.py<0||comp.py>H)){comp.px=W*0.3;comp.py=H*0.45;}
+}
+
+/* ---------- compass geometry ---------- */
+const LEG=()=>7*S;
+function compParts(){
+  const P={x:comp.px,y:comp.py},Q={x:comp.px+comp.r*Math.cos(comp.ang),y:comp.py+comp.r*Math.sin(comp.ang)};
+  const L=LEG(),d=comp.r||1,ux=Math.cos(comp.ang),uy=Math.sin(comp.ang),perp={x:uy,y:-ux};
+  const h=Math.sqrt(Math.max(1,L*L-(d/2)*(d/2)));const M={x:(P.x+Q.x)/2,y:(P.y+Q.y)/2};
+  const Hn={x:M.x+perp.x*h,y:M.y+perp.y*h};const K={x:Hn.x+perp.x*1.15*S,y:Hn.y+perp.y*1.15*S};
+  return{P,Q,H:Hn,K,perp};
+}
+const RMAX=()=>2*LEG()*0.96;
+
+/* ---------- drawing ---------- */
+function drawBg(){
+  const b=BGS[bgIdx][0];
+  ctx.fillStyle=b==='chalk'?'#183D2E':'#FFFFFF';ctx.fillRect(0,0,W,H);
+  if(b==='graph'){
+    ctx.lineWidth=1;
+    for(let k=0;k<2;k++){const step=k?S:S/5;ctx.strokeStyle=k?'rgba(37,99,235,.22)':'rgba(37,99,235,.07)';ctx.beginPath();
+      for(let x=0.5;x<W;x+=step){ctx.moveTo(x,0);ctx.lineTo(x,H);}for(let y=0.5;y<H;y+=step){ctx.moveTo(0,y);ctx.lineTo(W,y);}ctx.stroke();}
+  }
+  if(b==='chalk'){ctx.fillStyle='rgba(255,255,255,.025)';for(let i=0;i<60;i++){ctx.fillRect((i*137)%W,(i*271)%H,180,2);}}
+}
+function drawObj(o){
+  ctx.strokeStyle=o.c;ctx.fillStyle=o.c;ctx.lineWidth=o.w||2.6;ctx.lineCap='round';ctx.lineJoin='round';
+  if(o.t==='line'){ctx.beginPath();ctx.moveTo(o.x1,o.y1);ctx.lineTo(o.x2,o.y2);ctx.stroke();}
+  else if(o.t==='arc'){ctx.beginPath();if(Math.abs(o.a1-o.a0)>=TAU-1e-6)ctx.arc(o.cx,o.cy,o.r,0,TAU);else ctx.arc(o.cx,o.cy,o.r,o.a0,o.a1,o.a1<o.a0);ctx.stroke();}
+  else if(o.t==='free'){ctx.beginPath();o.p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));if(o.p.length===1)ctx.lineTo(o.p[0][0]+0.1,o.p[0][1]);ctx.stroke();}
+  else if(o.t==='pt'){const s=5;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(o.x-s,o.y-s);ctx.lineTo(o.x+s,o.y+s);ctx.moveTo(o.x+s,o.y-s);ctx.lineTo(o.x-s,o.y+s);ctx.stroke();
+    ctx.font='700 17px Inter';ctx.textBaseline='bottom';ctx.fillText(o.l,o.x+7,o.y-5);}
+  else if(o.t==='text'){ctx.font='600 18px Inter';ctx.textBaseline='middle';ctx.fillText(o.s,o.x,o.y);}
+}
+function drawRuler(){
+  if(!ruler.show)return;
+  ctx.save();ctx.translate(ruler.x,ruler.y);ctx.rotate(ruler.a);
+  const x0=-0.5*S,x1=15.5*S,h=1.5*S;
+  ctx.shadowColor='rgba(0,0,0,.18)';ctx.shadowBlur=10;ctx.shadowOffsetY=3;
+  const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,240,190,.88)');g.addColorStop(1,'rgba(250,222,140,.82)');
+  ctx.fillStyle=g;rr(x0,0,x1-x0,h,4);ctx.fill();ctx.shadowColor='transparent';
+  ctx.strokeStyle='rgba(146,84,10,.7)';ctx.lineWidth=1;rr(x0,0,x1-x0,h,4);ctx.stroke();
+  ctx.strokeStyle='#3B2A12';ctx.fillStyle='#3B2A12';ctx.beginPath();
+  for(let i=0;i<=150;i++){const x=i*S/10+0.5,len=i%10===0?0.45*S:i%5===0?0.3*S:0.17*S;ctx.moveTo(x,0);ctx.lineTo(x,len);}
+  ctx.lineWidth=1;ctx.stroke();
+  ctx.font='600 '+Math.max(9,Math.round(S*0.28))+'px Inter';ctx.textAlign='center';ctx.textBaseline='top';
+  for(let c=0;c<=15;c++)ctx.fillText(String(c),c*S,0.5*S);
+  ctx.textAlign='left';ctx.font='500 '+Math.max(8,Math.round(S*0.22))+'px Inter';ctx.fillStyle='rgba(59,42,18,.55)';
+  ctx.fillText('cm',0.15*S,1.05*S);ctx.textAlign='right';ctx.fillText('Symbiotic Learning',14.8*S,1.05*S);
+  knob(16.2*S,0.75*S,'#B45309');
+  ctx.restore();
+}
+function drawProt(){
+  if(!prot.show)return;
+  const Ro=5.2*S,Ri=Ro*0.4,base=0.55*S;
+  ctx.save();ctx.translate(prot.x,prot.y);ctx.rotate(prot.a);
+  ctx.shadowColor='rgba(0,0,0,.18)';ctx.shadowBlur=10;ctx.shadowOffsetY=3;
+  ctx.beginPath();ctx.arc(0,0,Ro,Math.PI,TAU);ctx.lineTo(Ro,base);ctx.lineTo(-Ro,base);ctx.closePath();
+  const g=ctx.createRadialGradient(0,0,Ri,0,0,Ro);g.addColorStop(0,'rgba(219,234,254,.55)');g.addColorStop(1,'rgba(147,197,253,.6)');
+  ctx.fillStyle=g;ctx.fill();ctx.shadowColor='transparent';
+  ctx.strokeStyle='rgba(30,64,175,.75)';ctx.lineWidth=1.2;ctx.stroke();
+  ctx.beginPath();ctx.arc(0,0,Ri,Math.PI,TAU);ctx.closePath();ctx.fillStyle='rgba(255,255,255,.35)';ctx.fill();ctx.strokeStyle='rgba(30,64,175,.35)';ctx.stroke();
+  ctx.strokeStyle='#0B2A6B';ctx.lineWidth=1;ctx.beginPath();
+  for(let d=0;d<=180;d++){const f=d*D2R,len=d%10===0?0.55*S:d%5===0?0.36*S:0.2*S,c=Math.cos(f),s=-Math.sin(f);ctx.moveTo(c*Ro,s*Ro);ctx.lineTo(c*(Ro-len),s*(Ro-len));}
+  for(let d=0;d<=180;d+=10){const f=d*D2R,c=Math.cos(f),s=-Math.sin(f);ctx.moveTo(c*(Ri+0.1*S),s*(Ri+0.1*S));ctx.lineTo(c*(Ri+0.35*S),s*(Ri+0.35*S));}
+  ctx.stroke();
+  ctx.fillStyle='#0B2A6B';ctx.textAlign='center';ctx.textBaseline='middle';
+  const fs=Math.max(8,Math.round(S*0.24));
+  for(let d=0;d<=180;d+=10){const f=d*D2R;
+    for(const[rad,val,wt]of[[Ro-0.82*S,d,'700'],[Ro-1.28*S,180-d,'500']]){ctx.save();ctx.translate(Math.cos(f)*rad,-Math.sin(f)*rad);ctx.rotate(-f+Math.PI/2);ctx.font=wt+' '+fs+'px Inter';ctx.fillStyle=wt==='700'?'#0B2A6B':'#B91C1C';ctx.fillText(String(val),0,0);ctx.restore();}
+  }
+  ctx.strokeStyle='#0B2A6B';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-Ro,0);ctx.lineTo(Ro,0);ctx.moveTo(0,-0.45*S);ctx.lineTo(0,base);ctx.stroke();
+  ctx.beginPath();ctx.arc(0,0,Math.max(5,0.16*S),0,TAU);ctx.strokeStyle='#DC2626';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(0,0,Math.max(14,0.45*S),0,TAU);ctx.strokeStyle='rgba(220,38,38,.45)';ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);
+  knob(Ro+0.7*S,0.25*S,'#1D4ED8');
+  ctx.restore();
+}
+function knob(x,y,col){
+  const r=Math.max(12,0.42*S);
+  ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=col;ctx.stroke();
+  ctx.beginPath();ctx.arc(x,y,r*0.55,-2.4,0.9);ctx.stroke();
+  const ex=x+r*0.55*Math.cos(0.9),ey=y+r*0.55*Math.sin(0.9);ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex+4,ey-2);ctx.moveTo(ex,ey);ctx.lineTo(ex-1,ey-5);ctx.stroke();
+}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function leg(a,b,w){
+  ctx.lineCap='round';ctx.strokeStyle='#6B7280';ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+  ctx.strokeStyle='#D1D5DB';ctx.lineWidth=w*0.32;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+}
+function drawComp(){
+  if(!comp.show)return;
+  const{P,Q,H:Hn,K,perp}=compParts(),w=Math.max(6,0.2*S);
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=8;ctx.shadowOffsetY=3;
+  // needle leg
+  const dn=hyp(Hn.x-P.x,Hn.y-P.y)||1,un={x:(Hn.x-P.x)/dn,y:(Hn.y-P.y)/dn};
+  const Pn={x:P.x+un.x*0.55*S,y:P.y+un.y*0.55*S};
+  leg(Hn,Pn,w);ctx.shadowColor='transparent';
+  ctx.strokeStyle='#374151';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(Pn.x,Pn.y);ctx.lineTo(P.x,P.y);ctx.stroke();
+  // pencil leg
+  ctx.shadowColor='rgba(0,0,0,.25)';
+  const dq=hyp(Hn.x-Q.x,Hn.y-Q.y)||1,uq={x:(Hn.x-Q.x)/dq,y:(Hn.y-Q.y)/dq};
+  const Q1={x:Q.x+uq.x*1.9*S,y:Q.y+uq.y*1.9*S},Q2={x:Q.x+uq.x*0.5*S,y:Q.y+uq.y*0.5*S};
+  leg(Hn,{x:Q.x+uq.x*1.55*S,y:Q.y+uq.y*1.55*S},w);ctx.shadowColor='transparent';
+  const pw=Math.max(7,0.24*S),nx=-uq.y*pw/2,ny=uq.x*pw/2;
+  ctx.fillStyle='#F59E0B';ctx.beginPath();ctx.moveTo(Q1.x+nx,Q1.y+ny);ctx.lineTo(Q2.x+nx,Q2.y+ny);ctx.lineTo(Q2.x-nx,Q2.y-ny);ctx.lineTo(Q1.x-nx,Q1.y-ny);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#B45309';ctx.lineWidth=1;ctx.stroke();
+  ctx.fillStyle='#EBC9A0';ctx.beginPath();ctx.moveTo(Q2.x+nx,Q2.y+ny);ctx.lineTo(Q.x,Q.y);ctx.lineTo(Q2.x-nx,Q2.y-ny);ctx.closePath();ctx.fill();
+  const Qt={x:Q.x+uq.x*0.17*S,y:Q.y+uq.y*0.17*S};ctx.fillStyle='#1F2937';ctx.beginPath();ctx.moveTo(Qt.x+nx*0.35,Qt.y+ny*0.35);ctx.lineTo(Q.x,Q.y);ctx.lineTo(Qt.x-nx*0.35,Qt.y-ny*0.35);ctx.closePath();ctx.fill();
+  // clamp screw on the pencil holder
+  ctx.fillStyle='#4B5563';ctx.beginPath();ctx.arc(Q1.x+uq.x*0.15*S,Q1.y+uq.y*0.15*S,Math.max(3,0.1*S),0,TAU);ctx.fill();
+  // hinge and handle
+  ctx.strokeStyle='#1F2937';ctx.lineWidth=Math.max(7,0.24*S);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(Hn.x,Hn.y);ctx.lineTo(K.x,K.y);ctx.stroke();
+  ctx.fillStyle='#9CA3AF';ctx.beginPath();ctx.arc(Hn.x,Hn.y,Math.max(9,0.3*S),0,TAU);ctx.fill();ctx.strokeStyle='#4B5563';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#E5E7EB';ctx.beginPath();ctx.arc(Hn.x,Hn.y,Math.max(3,0.1*S),0,TAU);ctx.fill();
+  const kr=Math.max(11,0.38*S);ctx.fillStyle='#111827';ctx.beginPath();ctx.arc(K.x,K.y,kr,0,TAU);ctx.fill();
+  ctx.strokeStyle='#7C3AED';ctx.lineWidth=2;ctx.beginPath();ctx.arc(K.x,K.y,kr+2,0,TAU);ctx.stroke();
+  ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(K.x,K.y,kr*0.5,-2.4,0.9);ctx.stroke();
+  // needle point marker
+  ctx.fillStyle='rgba(220,38,38,.9)';ctx.beginPath();ctx.arc(P.x,P.y,2.2,0,TAU);ctx.fill();
+  ctx.restore();
+}
+function drawReadout(){
+  if(snapMark){ctx.beginPath();ctx.arc(snapMark.x,snapMark.y,9,0,TAU);ctx.strokeStyle='#F97316';ctx.lineWidth=2.5;ctx.stroke();}
+  if(!readout)return;
+  ctx.font='700 14px Inter';const w=ctx.measureText(readout.t).width+18;let x=readout.x+14,y=readout.y-34;
+  x=Math.min(Math.max(4,x),W-w-4);y=Math.min(Math.max(4,y),H-30);
+  ctx.fillStyle='rgba(11,28,85,.92)';rr(x,y,w,26,13);ctx.fill();ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(readout.t,x+9,y+13);
+}
+function draw(){
+  dirty=false;drawBg();for(const o of objs)drawObj(o);if(drag&&drag.temp)drawObj(drag.temp);
+  drawProt();drawRuler();drawComp();drawReadout();
+}
+function loop(){if(dirty)draw();requestAnimationFrame(loop);}
+
+/* ---------- hit tests ---------- */
+function hitComp(x,y){
+  if(!comp.show)return null;const{P,Q,H:Hn,K}=compParts();
+  if(hyp(x-K.x,y-K.y)<Math.max(20,0.55*S))return'c-rot';
+  if(hyp(x-Q.x,y-Q.y)<Math.max(18,0.5*S))return'c-open';
+  if(segDist(x,y,Hn.x,Hn.y,Q.x,Q.y)<Math.max(9,0.25*S)||segDist(x,y,Hn.x,Hn.y,P.x,P.y)<Math.max(9,0.25*S))return'c-move';
+  return null;
+}
+function hitRuler(x,y){
+  if(!ruler.show)return null;const l=local(x,y,ruler.x,ruler.y,ruler.a);
+  if(hyp(l.x-16.2*S,l.y-0.75*S)<Math.max(18,0.5*S))return'r-rot';
+  const inX=l.x>=-0.5*S&&l.x<=15.5*S;
+  if(inX&&(mode==='pencil'||mode==='point')&&l.y>=-0.6*S&&l.y<=0.32*S)return mode==='pencil'?'r-line':'r-mark';
+  if(inX&&l.y>=0&&l.y<=1.5*S)return'r-move';
+  return null;
+}
+function hitProt(x,y){
+  if(!prot.show)return null;const l=local(x,y,prot.x,prot.y,prot.a),Ro=5.2*S;
+  if(hyp(l.x-(Ro+0.7*S),l.y-0.25*S)<Math.max(18,0.5*S))return'p-rot';
+  if(hyp(l.x,l.y)<Math.max(16,0.5*S))return'p-move';
+  if(mode==='move'&&hyp(l.x,l.y)<=Ro&&l.y<=0.55*S&&l.y>=-Ro)return'p-move';
+  return null;
+}
+function hitObj(x,y){
+  const t=Math.max(10,snapR());
+  for(let i=objs.length-1;i>=0;i--){const o=objs[i];let d=1e9;
+    if(o.t==='line')d=segDist(x,y,o.x1,o.y1,o.x2,o.y2);
+    else if(o.t==='arc'){const a=Math.atan2(y-o.cy,x-o.cx);if(onArc(o,a))d=Math.abs(hyp(x-o.cx,y-o.cy)-o.r);}
+    else if(o.t==='free'){for(let k=1;k<o.p.length;k++)d=Math.min(d,segDist(x,y,o.p[k-1][0],o.p[k-1][1],o.p[k][0],o.p[k][1]));if(o.p.length===1)d=hyp(x-o.p[0][0],y-o.p[0][1]);}
+    else if(o.t==='pt')d=hyp(x-o.x,y-o.y)-4;
+    else if(o.t==='text'){ctx.font='600 18px Inter';const w=ctx.measureText(o.s).width;if(x>=o.x-4&&x<=o.x+w+4&&Math.abs(y-o.y)<14)d=0;}
+    if(d<t)return i;}
+  return -1;
+}
+
+/* ---------- pointer ---------- */
+function pos(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+cv.addEventListener('pointerdown',e=>{
+  if(drag||!e.isPrimary)return;closeText(true);
+  const p=pos(e);let kind=hitComp(p.x,p.y)||hitRuler(p.x,p.y)||hitProt(p.x,p.y);
+  if(!kind&&mode==='move'&&ruler.show){const l=local(p.x,p.y,ruler.x,ruler.y,ruler.a);if(l.x>=-0.5*S&&l.x<=15.5*S&&l.y>=0&&l.y<=1.5*S)kind='r-move';}
+  if(!kind)kind=mode;
+  drag={kind,x:p.x,y:p.y,sx:p.x,sy:p.y};cv.setPointerCapture(e.pointerId);
+  if(kind==='c-rot'){const{P}=compParts();drag.last=Math.atan2(p.y-P.y,p.x-P.x);drag.temp={t:'arc',cx:comp.px,cy:comp.py,r:comp.r,a0:comp.ang,a1:comp.ang,c:color,w:width};readout={x:p.x,y:p.y,t:'r = '+cm(comp.r)+' cm'};setTip('Keep turning the knob to draw the arc');}
+  else if(kind==='c-open'){setTip('Drag the pencil point to set the radius. It snaps to points');}
+  else if(kind==='c-move'){drag.ox=comp.px-p.x;drag.oy=comp.py-p.y;setTip('Place the needle on a point. It snaps to points and intersections');}
+  else if(kind==='r-move'){drag.ox=ruler.x-p.x;drag.oy=ruler.y-p.y;}
+  else if(kind==='p-move'){drag.ox=prot.x-p.x;drag.oy=prot.y-p.y;setTip('Put the red centre mark on the vertex of the angle');}
+  else if(kind==='r-line'){const s=edgePoint(p.x,p.y,true);drag.temp={t:'line',x1:s.x,y1:s.y,x2:s.x,y2:s.y,c:color,w:width};}
+  else if(kind==='pencil'){drag.temp={t:'free',p:[[p.x,p.y]],c:color,w:width};}
+  else if(kind==='point'||kind==='r-mark'){addPoint(kind==='r-mark'?edgePoint(p.x,p.y,true):(snapAt(p.x,p.y,snapR())||p));drag=null;}
+  else if(kind==='erase'){const i=hitObj(p.x,p.y);if(i>=0){snapshot();objs.splice(i,1);calcSnaps();}}
+  else if(kind==='text'){openText(p.x,p.y);drag=null;}
+  req();
+});
+cv.addEventListener('pointermove',e=>{
+  const p=pos(e);
+  if(!drag){hoverCursor(p);if(mode==='erase'){const i=hitObj(p.x,p.y);cv.style.cursor=i>=0?'pointer':'crosshair';}return;}
+  if(!e.isPrimary)return;
+  const k=drag.kind;snapMark=null;
+  if(k==='c-move'){let nx=p.x+drag.ox,ny=p.y+drag.oy;const s=snapAt(nx,ny,snapR());if(s){nx=s.x;ny=s.y;snapMark=s;}comp.px=nx;comp.py=ny;}
+  else if(k==='c-open'){let qx=p.x,qy=p.y;const s=snapAt(qx,qy,snapR(),{x:comp.px,y:comp.py});if(s){qx=s.x;qy=s.y;snapMark=s;}
+    comp.r=Math.max(0.3*S,Math.min(RMAX(),hyp(qx-comp.px,qy-comp.py)));comp.ang=Math.atan2(qy-comp.py,qx-comp.px);readout={x:p.x,y:p.y,t:'r = '+cm(comp.r)+' cm'};}
+  else if(k==='c-rot'){const a=Math.atan2(p.y-comp.py,p.x-comp.px),d=wrap(a-drag.last);drag.last=a;comp.ang+=d;drag.temp.a1+=d;
+    if(Math.abs(drag.temp.a1-drag.temp.a0)>TAU)drag.temp.a1=drag.temp.a0+Math.sign(drag.temp.a1-drag.temp.a0)*TAU;readout={x:p.x,y:p.y,t:'r = '+cm(comp.r)+' cm'};}
+  else if(k==='r-move'){let nx=p.x+drag.ox,ny=p.y+drag.oy;const s=snapAt(nx,ny,snapR());if(s){nx=s.x;ny=s.y;snapMark=s;}ruler.x=nx;ruler.y=ny;}
+  else if(k==='r-rot'){const off=Math.atan2(0.75,16.2);const s=snapAt(p.x,p.y,snapR()*1.8,{x:ruler.x,y:ruler.y});
+    ruler.a=s?Math.atan2(s.y-ruler.y,s.x-ruler.x):Math.atan2(p.y-ruler.y,p.x-ruler.x)-off;if(s)snapMark=s;readout={x:p.x,y:p.y,t:angDeg(ruler.a)};}
+  else if(k==='p-move'){let nx=p.x+drag.ox,ny=p.y+drag.oy;const s=snapAt(nx,ny,snapR());if(s){nx=s.x;ny=s.y;snapMark=s;}prot.x=nx;prot.y=ny;}
+  else if(k==='p-rot'){const s=snapAt(p.x,p.y,snapR()*1.8,{x:prot.x,y:prot.y});prot.a=s?Math.atan2(s.y-prot.y,s.x-prot.x):Math.atan2(p.y-prot.y,p.x-prot.x)-Math.atan2(0.25,5.9);if(s)snapMark=s;readout={x:p.x,y:p.y,t:angDeg(prot.a)};}
+  else if(k==='r-line'){const q=edgePoint(p.x,p.y,true);drag.temp.x2=q.x;drag.temp.y2=q.y;if(q.snap)snapMark=q;readout={x:p.x,y:p.y,t:cm(hyp(q.x-drag.temp.x1,q.y-drag.temp.y1))+' cm'};}
+  else if(k==='pencil'){const l=drag.temp.p[drag.temp.p.length-1];if(hyp(p.x-l[0],p.y-l[1])>1.2)drag.temp.p.push([p.x,p.y]);}
+  req();
+});
+function endDrag(){
+  if(!drag)return;const k=drag.kind,t=drag.temp;
+  if(k==='c-rot'&&t&&Math.abs(t.a1-t.a0)>0.6*D2R){snapshot();objs.push(t);calcSnaps();}
+  else if(k==='r-line'&&t&&hyp(t.x2-t.x1,t.y2-t.y1)>3){snapshot();objs.push(t);calcSnaps();}
+  else if(k==='pencil'&&t){snapshot();objs.push(t);}
+  drag=null;readout=null;snapMark=null;setTip(defaultTip());req();
+}
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+function hoverCursor(p){const k=hitComp(p.x,p.y)||hitRuler(p.x,p.y)||hitProt(p.x,p.y);
+  cv.style.cursor=k==='c-rot'||k==='r-rot'||k==='p-rot'?'grab':k&&k.endsWith('move')?'move':k==='c-open'?'pointer':mode==='move'?'default':'crosshair';}
+function angDeg(a){let d=Math.round(-a/D2R);d=((d%360)+360)%360;return d+'°';}
+function edgePoint(x,y,doSnap){
+  const l=local(x,y,ruler.x,ruler.y,ruler.a);let lx=Math.max(-0.5*S,Math.min(15.5*S,l.x));
+  if(doSnap){const w0=world(lx,0,ruler.x,ruler.y,ruler.a);const s=snapAt(w0.x,w0.y,snapR());if(s){const ls=local(s.x,s.y,ruler.x,ruler.y,ruler.a);if(Math.abs(ls.y)<snapR()){const w=world(ls.x,0,ruler.x,ruler.y,ruler.a);return{x:w.x,y:w.y,snap:true};}}}
+  const w=world(lx,0,ruler.x,ruler.y,ruler.a);return{x:w.x,y:w.y};
+}
+function addPoint(p){snapshot();objs.push({t:'pt',x:p.x,y:p.y,l:lbl(nextLabel++),c:color==='#FFFFFF'&&BGS[bgIdx][0]!=='chalk'?'#111827':color});calcSnaps();req();}
+
+/* ---------- text labels ---------- */
+let txtEl=null;
+function openText(x,y){
+  closeText(true);txtEl=document.createElement('input');txtEl.className='txt';txtEl.placeholder='e.g. 60°';txtEl.style.left=x+'px';txtEl.style.top=(y-16)+'px';txtEl.style.color=color;
+  main.appendChild(txtEl);txtEl.dataset.x=x;txtEl.dataset.y=y;setTimeout(()=>txtEl&&txtEl.focus(),0);
+  txtEl.addEventListener('keydown',e=>{if(e.key==='Enter')closeText(true);if(e.key==='Escape')closeText(false);});
+}
+function closeText(keep){if(!txtEl)return;const v=txtEl.value.trim(),x=+txtEl.dataset.x,y=+txtEl.dataset.y;txtEl.remove();txtEl=null;if(keep&&v){snapshot();objs.push({t:'text',x,y,s:v,c:color});req();}}
+
+/* ---------- toolbar ---------- */
+const sw=document.getElementById('sw');
+COLORS.forEach(c=>{const b=document.createElement('button');b.style.background=c;b.title='Colour';b.dataset.c=c;b.onclick=()=>{color=c;ui();};sw.appendChild(b);});
+document.querySelectorAll('#wd button').forEach(b=>b.onclick=()=>{width=+b.dataset.w;ui();});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;closeText(true);ui();setTip(defaultTip());});
+document.querySelectorAll('[data-inst]').forEach(b=>b.onclick=()=>{const o={comp,ruler,prot}[b.dataset.inst];o.show=!o.show;if(o.show)bringIntoView(b.dataset.inst);ui();req();});
+document.getElementById('undo').onclick=undo;document.getElementById('redo').onclick=redo;
+const clr=document.getElementById('clear');let clrT=null;
+clr.onclick=()=>{if(!objs.length)return;if(clr.classList.contains('warn')){clearTimeout(clrT);clr.classList.remove('warn');clr.querySelector('span').textContent='Clear';snapshot();objs=[];nextLabel=0;calcSnaps();req();ui();return;}
+  clr.classList.add('warn');clr.querySelector('span').textContent='Tap again';clrT=setTimeout(()=>{clr.classList.remove('warn');clr.querySelector('span').textContent='Clear';},2500);};
+document.getElementById('full').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen().catch(()=>{});};
+document.getElementById('bg').onclick=()=>{bgIdx=(bgIdx+1)%BGS.length;const b=BGS[bgIdx][0];if(b==='chalk'&&color==='#111827')color='#FFFFFF';if(b!=='chalk'&&color==='#FFFFFF')color='#2563EB';document.getElementById('bgl').textContent=BGS[(bgIdx+1)%BGS.length][1];ui();req();};
+document.getElementById('bgl').textContent=BGS[1][1];
+window.addEventListener('keydown',e=>{if(txtEl)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo();}});
+function ui(){
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+  document.querySelectorAll('[data-inst]').forEach(b=>b.classList.toggle('on',{comp,ruler,prot}[b.dataset.inst].show));
+  sw.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===color));
+  document.querySelectorAll('#wd button').forEach(b=>b.classList.toggle('on',+b.dataset.w===width));
+  document.getElementById('undo').disabled=!undoStack.length;document.getElementById('redo').disabled=!redoStack.length;
+}
+function defaultTip(){
+  return{pencil:'Compass: drag the pencil tip to open it, turn the black knob to draw. Ruler: draw along its top edge',
+    point:'Tap to mark a point. It snaps to intersections of arcs and lines',text:'Tap where you want the label, type it, press Enter',
+    erase:'Tap a line, arc, point or label to remove it',move:'Drag any instrument to move it. Turn it with its round knob'}[mode];
+}
+window.addEventListener('resize',resize);
+resize();ui();setTip(defaultTip());loop();
+window.GB={objs:()=>objs,comp,ruler,prot,get S(){return S;}};
+})();
+</script>
+</body>
+</html>
