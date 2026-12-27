@@ -153,7 +153,7 @@ function resize(){
 function placeAll(){
   ruler.x=Math.max(20,W*0.08);ruler.y=H*0.70;ruler.a=0;
   prot.x=W*0.68;prot.y=H*0.52;prot.a=0;
-  comp.px=W*0.30;comp.py=H*0.44;comp.r=4*S;comp.ang=0;
+  comp.px=W*0.30;comp.r=4*S;comp.ang=0;comp.py=Math.min(H*0.8,Math.max(H*0.44,Math.sqrt(49*S*S-4*S*S)+1.6*S+8));
   if(W<760){prot.show=false;prot.x=W*0.5;prot.y=H*0.55;ruler.x=Math.max(6,0.5*S+2);comp.px=W*0.25;}
 }
 function bringIntoView(k){
